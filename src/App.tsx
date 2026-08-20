@@ -24,7 +24,7 @@ const projects: Project[] = [
     description:
       "AI deck generator that turns a text brief into social-first, print-constrained slide exports with style-aware refinement.",
     stack: ["Next.js 15", "Gemini", "Puppeteer", "Better Auth"],
-    link: "http://decks.tryfucha.com"
+    link: "http://decks.tryfuchka.com"
   },
   {
     index: "03",
