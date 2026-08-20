@@ -1,8 +1,5 @@
-import { useEffect, useState } from "react";
 import avatar from "./assets/avatar.png";
 import portrait from "./assets/mehul.png";
-
-type Theme = "light" | "dark";
 
 type Project = {
   index: string;
@@ -52,23 +49,9 @@ const competencyTags = [
   "Product engineering"
 ];
 
-function getInitialTheme(): Theme {
-  if (typeof window === "undefined") return "light";
-  return window.localStorage.getItem("theme") === "dark" ? "dark" : "light";
-}
-
 export default function App() {
-  const [theme, setTheme] = useState<Theme>(getInitialTheme);
-
-  useEffect(() => {
-    window.localStorage.setItem("theme", theme);
-  }, [theme]);
-
-  const themeLabel =
-    theme === "light" ? "Switch to dark mode" : "Switch to light mode";
-
   return (
-    <div className="app-shell" data-theme={theme}>
+    <div className="app-shell">
       <header className="site-header">
         <a className="brand" href="#top">
           <img className="mark-photo" src={avatar} alt="" />
@@ -84,15 +67,6 @@ export default function App() {
           <a href="#path">Experience</a>
         </nav>
         <div className="header-actions">
-          <button
-            className="theme-btn"
-            type="button"
-            onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-            aria-label={themeLabel}
-            title={themeLabel}
-          >
-            {theme === "light" ? "Dark" : "Light"}
-          </button>
           <a className="pill" href="mailto:mehulgawdenxt@gmail.com">
             Email me <span aria-hidden="true">↗</span>
           </a>

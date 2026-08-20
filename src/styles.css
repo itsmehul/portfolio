@@ -12,6 +12,8 @@
   --font-mono: "Geist Mono", ui-monospace, monospace;
   --serif: Georgia, "Times New Roman", serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --page-max: 1120px;
+  --page-pad: clamp(20px, 4vw, 48px);
 }
 
 * {
@@ -20,6 +22,7 @@
 
 html {
   scroll-behavior: smooth;
+  color-scheme: light;
 }
 
 body {
@@ -37,15 +40,6 @@ body {
   transition: background 240ms var(--ease), color 240ms var(--ease);
 }
 
-.app-shell[data-theme="dark"] {
-  --ink: #fffefa;
-  --ink-soft: #e7e2d6;
-  --paper: #0b1014;
-  --paper-deep: #172129;
-  --white: #12181d;
-  --line: #fffefa2e;
-}
-
 .site-header {
   position: sticky;
   top: 0;
@@ -55,7 +49,7 @@ body {
   align-items: center;
   gap: 16px;
   min-height: 76px;
-  padding: 0 36px;
+  padding: 0 max(var(--page-pad), calc((100% - var(--page-max)) / 2));
   background: color-mix(in srgb, var(--paper) 90%, transparent);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
@@ -82,12 +76,14 @@ body {
 }
 
 .hero {
-  padding: 72px 36px 48px;
-  max-width: 1180px;
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--page-max);
+  padding: 72px var(--page-pad) 48px;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr);
-  gap: 48px;
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
+  gap: 64px;
+  align-items: center;
 }
 
 .hero-portrait {
@@ -97,7 +93,8 @@ body {
 
 .hero-portrait img {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  max-height: min(62vh, 520px);
+  aspect-ratio: 3 / 4;
   object-fit: cover;
   object-position: center 12%;
   display: block;
@@ -161,18 +158,6 @@ body {
   gap: 10px;
 }
 
-.theme-btn {
-  height: 40px;
-  padding: 0 14px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--ink);
-  font-family: var(--font);
-  font-size: 0.85rem;
-  cursor: pointer;
-}
-
 .pill {
   height: 42px;
   padding: 0 18px;
@@ -227,10 +212,10 @@ body {
 .section h2,
 .cta-band h2 {
   margin: 0;
-  font-weight: 540;
-  font-size: clamp(2.8rem, 8vw, 4.5rem);
-  line-height: 0.86;
-  letter-spacing: -0.07em;
+  font-weight: 600;
+  font-size: clamp(2.4rem, 4.6vw, 4.25rem);
+  line-height: 0.94;
+  letter-spacing: -0.06em;
 }
 
 .hero h1 em,
@@ -260,8 +245,10 @@ body {
 }
 
 .status-strip {
-  margin: 8px 36px 0;
-  padding: 28px 0;
+  margin: 8px auto 0;
+  width: 100%;
+  max-width: var(--page-max);
+  padding: 28px var(--page-pad);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   display: grid;
@@ -292,11 +279,6 @@ body {
   padding: 3px 8px;
   border-radius: 4px;
   font-size: 0.65rem;
-}
-
-.app-shell[data-theme="dark"] .online {
-  color: var(--ink);
-  background: var(--lime);
 }
 
 .status-meta {
@@ -365,8 +347,10 @@ body {
 
 .section,
 .cta-band {
-  padding: 88px 36px 24px;
-  max-width: 1180px;
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--page-max);
+  padding: 88px var(--page-pad) 24px;
 }
 
 .section-kicker {
@@ -520,10 +504,24 @@ body {
 }
 
 .site-footer {
-  padding: 36px;
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--page-max);
+  padding: 36px var(--page-pad) 48px;
   border-top: 1px solid var(--line);
   display: grid;
-  gap: 16px;
+  grid-template-columns: auto 1fr auto;
+  gap: 16px 32px;
+  align-items: center;
+}
+
+.site-footer .brand {
+  grid-row: span 2;
+}
+
+.site-footer .fine {
+  grid-column: 3;
+  justify-self: end;
 }
 
 .site-footer p {
@@ -556,47 +554,53 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
+@media (max-width: 1024px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .hero-portrait {
+    order: -1;
+    max-width: 340px;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 900px) {
   .site-header {
     grid-template-columns: 1fr auto;
-    padding: 12px 20px;
+    padding: 12px var(--page-pad);
   }
 
   .nav {
     display: none;
   }
 
-  .hero {
-    grid-template-columns: 1fr;
-    padding-left: 20px;
-    padding-right: 20px;
-  }
-
-  .hero-portrait {
-    order: -1;
-    max-width: 420px;
-  }
-
-  .section,
-  .cta-band,
   .site-footer {
-    padding-left: 20px;
-    padding-right: 20px;
-  }
-
-  .status-strip {
-    margin-left: 20px;
-    margin-right: 20px;
-  }
-
-  .card-grid,
-  .craft-list,
-  .stats {
     grid-template-columns: 1fr;
+  }
+
+  .site-footer .brand,
+  .site-footer .fine {
+    grid-row: auto;
+    grid-column: auto;
+    justify-self: start;
   }
 
   .steps li {
     grid-template-columns: 40px 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .card-grid,
+  .craft-list,
+  .stats {
+    grid-template-columns: 1fr;
   }
 }
 
