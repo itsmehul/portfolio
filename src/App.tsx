@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import avatar from "./assets/avatar.png";
+import portrait from "./assets/mehul.png";
 
 type Theme = "light" | "dark";
 
@@ -6,63 +8,53 @@ type Project = {
   index: string;
   title: string;
   description: string;
-  stack: string;
+  stack: string[];
   link: string;
-  year: string;
 };
 
 const projects: Project[] = [
   {
     index: "01",
     title: "Fuchka",
-    year: "2025",
     description:
-      "Conversational CRM platform for outreach and customer conversations using natural-language workflows and multi-tenant AI infrastructure.",
-    stack:
-      "Next.js · TypeScript · Vercel AI SDK · Mastra · LangGraph · RAG",
+      "Conversational CRM for outreach and customer conversations using natural-language workflows and multi-tenant AI infrastructure.",
+    stack: ["Next.js", "Vercel AI SDK", "Mastra", "LangGraph", "RAG"],
     link: "https://tryfuchka.com"
   },
   {
     index: "02",
     title: "Decks",
-    year: "2025",
     description:
       "AI deck generator that turns a text brief into social-first, print-constrained slide exports with style-aware refinement.",
-    stack:
-      "Next.js 15 · React 19 · Gemini · Puppeteer · Better Auth · Dodo Payments",
+    stack: ["Next.js 15", "Gemini", "Puppeteer", "Better Auth"],
     link: "http://decks.tryfucha.com"
   },
   {
     index: "03",
     title: "Epic Gains",
-    year: "2025",
     description:
-      "AI-powered fitness product that converts workout videos into structured and editable training programs with progress analytics.",
-    stack: "Next.js · TypeScript · Gemini · PostgreSQL · Docker",
+      "AI-powered fitness product that converts workout videos into structured, editable training programs with progress analytics.",
+    stack: ["Next.js", "Gemini", "PostgreSQL", "Docker"],
     link: "https://epicgains.pro"
   }
 ];
 
 const competencyTags = [
-  "Full-Stack Engineering",
+  "Full-stack engineering",
   "AI SaaS",
   "TypeScript",
   "Python",
   "Next.js",
   "Vercel AI SDK",
   "RAG",
-  "Agent Orchestration",
-  "Multi-Tenant Architecture",
-  "Product Engineering"
+  "Agent orchestration",
+  "Multi-tenant architecture",
+  "Product engineering"
 ];
 
 function getInitialTheme(): Theme {
   if (typeof window === "undefined") return "light";
-  const stored = window.localStorage.getItem("theme");
-  if (stored === "light" || stored === "dark") return stored;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
+  return window.localStorage.getItem("theme") === "dark" ? "dark" : "light";
 }
 
 export default function App() {
@@ -77,139 +69,176 @@ export default function App() {
 
   return (
     <div className="app-shell" data-theme={theme}>
-      <div className="grain" aria-hidden="true" />
-      <div className="rule-left" aria-hidden="true" />
-
-      <header className="masthead">
-        <a className="monogram" href="#top">
-          MG
+      <header className="site-header">
+        <a className="brand" href="#top">
+          <img className="mark-photo" src={avatar} alt="" />
+          <span className="brand-name">
+            Mehul
+            <br />
+            Gawde
+          </span>
         </a>
         <nav className="nav" aria-label="Primary">
           <a href="#work">Work</a>
           <a href="#craft">Craft</a>
-          <a href="#path">Path</a>
+          <a href="#path">Experience</a>
         </nav>
-        <button
-          className="theme-btn"
-          type="button"
-          onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-          aria-label={themeLabel}
-          title={themeLabel}
-        >
-          {theme === "light" ? (
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                fill="currentColor"
-                d="M12 3.2a.8.8 0 0 1 .8.8v1.2a.8.8 0 0 1-1.6 0V4a.8.8 0 0 1 .8-.8Zm0 14.4a.8.8 0 0 1 .8.8V20a.8.8 0 0 1-1.6 0v-1.6a.8.8 0 0 1 .8-.8ZM4 11.2h1.2a.8.8 0 0 1 0 1.6H4a.8.8 0 0 1 0-1.6Zm14.8 0H20a.8.8 0 0 1 0 1.6h-1.2a.8.8 0 0 1 0-1.6ZM6.05 6.05a.8.8 0 0 1 1.13 0l.85.85a.8.8 0 1 1-1.13 1.13l-.85-.85a.8.8 0 0 1 0-1.13Zm9.79 9.79a.8.8 0 0 1 1.13 0l.85.85a.8.8 0 1 1-1.13 1.13l-.85-.85a.8.8 0 0 1 0-1.13ZM17.95 6.05a.8.8 0 0 1 0 1.13l-.85.85a.8.8 0 1 1-1.13-1.13l.85-.85a.8.8 0 0 1 1.13 0ZM8.03 15.84a.8.8 0 0 1 0 1.13l-.85.85a.8.8 0 1 1-1.13-1.13l.85-.85a.8.8 0 0 1 1.13 0ZM12 7.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5Z"
-              />
-            </svg>
-          ) : (
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                fill="currentColor"
-                d="M15.2 3.1a.7.7 0 0 1 .86.86A8.2 8.2 0 1 0 20 16.1a.7.7 0 0 1 .86.86A9.6 9.6 0 1 1 15.2 3.1Z"
-              />
-            </svg>
-          )}
-        </button>
+        <div className="header-actions">
+          <button
+            className="theme-btn"
+            type="button"
+            onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+            aria-label={themeLabel}
+            title={themeLabel}
+          >
+            {theme === "light" ? "Dark" : "Light"}
+          </button>
+          <a className="pill" href="mailto:mehulgawdenxt@gmail.com">
+            Email me <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </header>
 
-      <main id="top" className="folio">
+      <main id="top">
         <section className="hero">
-          <p className="kicker reveal" style={{ animationDelay: "40ms" }}>
-            Full-stack AI · Product engineering · Mumbai
-          </p>
-          <h1 className="display reveal" style={{ animationDelay: "120ms" }}>
-            Mehul
-            <br />
-            Gawde
-          </h1>
-          <div className="hero-split">
-            <p className="lede reveal" style={{ animationDelay: "200ms" }}>
-              Building production AI products that scale — TypeScript, Python,
-              Next.js, and the Vercel AI SDK, shipped as real multi-tenant
-              systems rather than demos.
+          <div className="hero-copy">
+            <p className="eyebrow">
+              <span className="dot" />
+              Full-stack AI engineer
             </p>
-            <div className="hero-cta reveal" style={{ animationDelay: "280ms" }}>
-              <a className="btn-ink" href="/Resume.pdf" download>
-                Resume
+            <h1>
+              Engineering
+              <br />
+              clarity into
+              <br />
+              <em>complexity.</em>
+            </h1>
+            <p className="lede">
+              Full-stack AI engineer shipping production SaaS with TypeScript,
+              Python, Next.js and the Vercel AI SDK — multi-tenant systems, not
+              demos.
+            </p>
+            <div className="hero-cta">
+              <a className="pill filled" href="/Resume.pdf" download>
+                Download resume <span aria-hidden="true">↗</span>
               </a>
-              <a className="btn-ghost" href="mailto:mehulgawdenxt@gmail.com">
-                Write me
+              <a className="pill" href="mailto:mehulgawdenxt@gmail.com">
+                Start a conversation <span aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
+          <figure className="hero-portrait">
+            <img src={portrait} alt="Mehul Gawde" />
+            <figcaption>
+              <span>MG</span>
+              Mehul Gawde · Mumbai
+            </figcaption>
+          </figure>
+        </section>
 
+        <section className="status-strip" aria-label="Highlights">
+          <div className="status-live">
+            <span className="label">System</span>
+            <strong>01</strong>
+            <span className="online">Online</span>
+          </div>
+          <p className="status-meta">Architecture / Data / Experience</p>
           <dl className="stats">
-            <div className="stat reveal" style={{ animationDelay: "340ms" }}>
-              <dt>Messages / day</dt>
-              <dd>5,000+</dd>
+            <div>
+              <dt>5,000+</dt>
+              <dd>Messages / day</dd>
             </div>
-            <div className="stat reveal" style={{ animationDelay: "400ms" }}>
-              <dt>AI infra cost</dt>
-              <dd>−90%</dd>
+            <div>
+              <dt>−90%</dt>
+              <dd>AI infra cost</dd>
             </div>
-            <div className="stat reveal" style={{ animationDelay: "460ms" }}>
-              <dt>Focus</dt>
-              <dd>AI SaaS</dd>
+            <div>
+              <dt>Mumbai</dt>
+              <dd>Based in India</dd>
+            </div>
+            <div>
+              <dt>AI SaaS</dt>
+              <dd>Product focus</dd>
             </div>
           </dl>
         </section>
 
-        <section id="work" className="block">
-          <header className="block-head">
-            <span className="idx">I</span>
-            <h2>Selected work</h2>
-          </header>
-          <ol className="work-list">
-            {projects.map((project) => (
-              <li key={project.title}>
-                <article className="work-row">
-                  <span className="work-num">{project.index}</span>
-                  <div className="work-body">
-                    <div className="work-title-row">
-                      <h3>{project.title}</h3>
-                      <span className="year">{project.year}</span>
-                    </div>
-                    <p>{project.description}</p>
-                    <p className="stack">{project.stack}</p>
-                  </div>
-                  <a
-                    className="work-link"
-                    href={project.link}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Visit
-                    <span aria-hidden="true"> ↗</span>
-                  </a>
-                </article>
-              </li>
+        <div className="marquee" aria-hidden="true">
+          <div className="marquee-track">
+            {[...competencyTags, ...competencyTags].map((item, i) => (
+              <span key={`${item}-${i}`}>
+                {item}
+                <span className="asterisk">✳</span>
+              </span>
             ))}
-          </ol>
+          </div>
+        </div>
+
+        <section id="work" className="section">
+          <p className="section-kicker">Selected work</p>
+          <h2>
+            Products that change
+            <br />
+            <em>how work gets done.</em>
+          </h2>
+          <p className="section-lede">
+            A few shipped systems — conversational CRM, AI decks, and training
+            products built for production load.
+          </p>
+          <div className="card-grid">
+            {projects.map((project) => (
+              <article className="card" key={project.title}>
+                <div className="card-top">
+                  <span>{project.index}</span>
+                  <a href={project.link} target="_blank" rel="noreferrer">
+                    ↗
+                  </a>
+                </div>
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <ul className="tags">
+                  {project.stack.map((tag) => (
+                    <li key={tag}>{tag}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
         </section>
 
-        <section id="craft" className="block">
-          <header className="block-head">
-            <span className="idx">II</span>
-            <h2>Craft</h2>
-          </header>
-          <ul className="craft-grid">
-            {competencyTags.map((item) => (
-              <li key={item}>{item}</li>
+        <section id="craft" className="section">
+          <p className="section-kicker">Craft</p>
+          <h2>
+            A stack chosen
+            <br />
+            for the <em>problem.</em>
+          </h2>
+          <p className="section-lede">
+            Depth in TypeScript and Python, with RAG, agents and multi-tenant
+            architecture used where they earn their place.
+          </p>
+          <ul className="craft-list">
+            {competencyTags.map((item, i) => (
+              <li key={item}>
+                <span>{String(i + 1).padStart(2, "0")}</span>
+                {item}
+              </li>
             ))}
           </ul>
         </section>
 
-        <section id="path" className="block">
-          <header className="block-head">
-            <span className="idx">III</span>
-            <h2>Path</h2>
-          </header>
-          <ol className="path">
+        <section id="path" className="section">
+          <p className="section-kicker">How I deliver</p>
+          <h2>
+            Progress, made
+            <br />
+            <em>visible.</em>
+          </h2>
+          <ol className="steps">
             <li>
-              <time dateTime="2025-03">Mar 2025 — Present</time>
+              <span>01</span>
               <h3>Product Engineer — Fuchka</h3>
+              <p className="when">March 2025 to Present</p>
               <p>
                 Shipped production conversational CRM with multi-tenant AI
                 workflows, OAuth, retries, rate-limit handling, and self-hosted
@@ -217,8 +246,9 @@ export default function App() {
               </p>
             </li>
             <li>
-              <time dateTime="2024-06">Jun 2024 — Feb 2025</time>
+              <span>02</span>
               <h3>Head of AI & Agent Orchestration — Valley</h3>
+              <p className="when">June 2024 to February 2025</p>
               <p>
                 Scaled personalized messaging to 5,000+ messages/day and reduced
                 AI infra spend from $20K to $2K with workflow and model
@@ -226,8 +256,9 @@ export default function App() {
               </p>
             </li>
             <li>
-              <time dateTime="2022-05">May 2022 — May 2023</time>
+              <span>03</span>
               <h3>Full-Stack Engineer — Seam (YC S20)</h3>
+              <p className="when">May 2022 to May 2023</p>
               <p>
                 Built smartlock integrations and improved dashboard operations
                 for access management across IoT devices.
@@ -235,19 +266,45 @@ export default function App() {
             </li>
           </ol>
         </section>
+
+        <section className="cta-band">
+          <p className="section-kicker">Get in touch</p>
+          <h2>
+            Have a hard problem?
+            <br />
+            <em>Let’s make it clear.</em>
+          </h2>
+          <p className="section-lede">
+            Tell me what is slowing the product down. I’ll help frame the right
+            engineering response.
+          </p>
+          <a className="pill filled" href="mailto:mehulgawdenxt@gmail.com">
+            Email me <span aria-hidden="true">↗</span>
+          </a>
+        </section>
       </main>
 
-      <footer className="colophon">
-        <div>
+      <footer className="site-footer">
+        <a className="brand" href="#top">
+          <img className="mark-photo" src={avatar} alt="" />
+          <span className="brand-name">
+            Mehul
+            <br />
+            Gawde
+          </span>
+        </a>
+        <p>Full-stack AI · Mumbai, India</p>
+        <div className="footer-links">
+          <a href="mailto:mehulgawdenxt@gmail.com">Email</a>
           <a href="https://linkedin.com/in/mehulgawde" target="_blank" rel="noreferrer">
             LinkedIn
           </a>
           <a href="https://github.com/itsmehul" target="_blank" rel="noreferrer">
             GitHub
           </a>
-          <a href="mailto:mehulgawdenxt@gmail.com">mehulgawdenxt@gmail.com</a>
+          <a href="#top">Back to top ↑</a>
         </div>
-        <p>Mumbai · +91 79775 22521</p>
+        <p className="fine">+91 79775 22521</p>
       </footer>
     </div>
   );
